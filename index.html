@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>尾牙知識王系列 · Weiya Trivia Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" />
+  <link rel="stylesheet" href="shared/engine.css" />
+</head>
+<body class="hub-page">
+  <div class="hub-topbar">
+    <button class="icon-btn" id="hub-theme" type="button" title="Light/Dark / 明暗主題">◐</button>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="zh">繁中</button>
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn" type="button" data-lang="bi">雙語</button>
+    </div>
+  </div>
+
+  <main class="hub-inner">
+    <header class="hero-header" style="text-align:center">
+      <div class="hero-eyebrow" id="hub-eyebrow"></div>
+      <h1 class="hero-title" id="hub-title"></h1>
+      <p class="hero-subtitle" id="hub-subtitle" style="max-width:640px;margin-left:auto;margin-right:auto"></p>
+    </header>
+
+    <section class="hub-grid" id="hub-grid" aria-label="Quiz Games"></section>
+
+    <footer style="margin-top:34px;text-align:center;color:rgba(255,255,255,0.85);font-size:0.86rem;font-weight:600" id="hub-footer"></footer>
+  </main>
+
+  <script>
+    (function () {
+      const PREF_KEY = "weiya_taiwan_quiz_v1_prefs";
+      let prefs = { lang: "bi", theme: "" };
+      try {
+        const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
+        if (saved && typeof saved === "object") {
+          prefs.lang = saved.lang || "bi";
+          prefs.theme = saved.theme || "";
+        }
+      } catch (e) {}
+
+      const query = new URLSearchParams(window.location.search);
+      if (["zh", "en", "bi"].includes(query.get("lang"))) prefs.lang = query.get("lang");
+      if (["light", "dark"].includes(query.get("theme"))) prefs.theme = query.get("theme");
+
+      const COPY = {
+        eyebrow: { zh: "年度尾牙互動問答套件", en: "Year-End Party Trivia Suite" },
+        title: { zh: "尾牙知識王", en: "Weiya Trivia King" },
+        subtitle: {
+          zh: "環島搭火車，還是搭飛機環遊世界？選一張地圖開始挑戰！",
+          en: "Ride the rails around Taiwan or fly around the world. Choose a map to start."
+        },
+        footer: {
+          zh: "支援繁中、英文及雙語同顯。兩款遊戲的成績與紀念章分開保存。",
+          en: "Play in Chinese, English or both. Each game keeps its own scores and stamps."
+        },
+        playBtn: { zh: "立即開玩", en: "Play Now" },
+        soonBtn: { zh: "即將推出", en: "Coming Next" },
+        liveBadge: { zh: "可遊玩", en: "LIVE" },
+        soonBadge: { zh: "規劃中", en: "NEXT" }
+      };
+
+      const GAMES = [
+        {
+          id: "taiwan",
+          icon: `<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M23 4c4 3 4 9 2 14-2 6-5 11-7 14-2 1-4-3-5-8-2-6 1-13 5-17 2-2 3-3 5-3z" fill="#6da34f" stroke="#0d2c36" stroke-width="1.8" stroke-linejoin="round"/><circle cx="21" cy="9" r="2" fill="#f0641e"/><circle cx="15" cy="23" r="2" fill="#ffc83d"/><circle cx="9" cy="20" r="2" fill="#13879b"/></svg>`,
+          status: "live",
+          href: "taiwan-quiz.html",
+          title: { zh: "台灣知識王", en: "Taiwan Trivia King" },
+          desc: {
+            zh: "涵蓋 20 縣市與離島、6 大分類輪盤、高鐵／台鐵／飛機動態移動地圖，內建 120 題原創中英雙語題庫與尾牙派對模式。",
+            en: "20 cities & offshore islands, 6-slice topic wheel, animated HSR/TRA/flight map, 120 original bilingual questions & Party Stage Mode."
+          },
+          tags: [
+            { zh: "20 縣市", en: "20 Regions" },
+            { zh: "120 雙語題", en: "120 Bilingual Qs" },
+            { zh: "分隊搶答", en: "Team Mode" }
+          ]
+        },
+        {
+          id: "world",
+          icon: `<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#13879b" stroke="#0d2c36" stroke-width="1.8"/><path d="M8 14c3 0 5 2 6 5-2 2-1 5 2 6M20 8c3 2 5 5 3 8s1 5 4 6" fill="none" stroke="#8fbf62" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="18" cy="18" rx="13" ry="5.5" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/></svg>`,
+          status: "live",
+          href: "world-quiz.html",
+          title: { zh: "世界知識王", en: "World Trivia King" },
+          desc: {
+            zh: "從台灣飛往巴黎，再抽下一個國家。挑戰世界美食、地標、文化與歷史，答對就能收集護照章！",
+            en: "Fly from Taiwan to Paris, then draw your next destination. Explore food, landmarks, culture and history to earn passport stamps."
+          },
+          tags: [
+            { zh: "20 國", en: "20 Countries" },
+            { zh: "120 雙語題", en: "120 Bilingual Qs" },
+            { zh: "分隊搶答", en: "Team Mode" }
+          ]
+        },
+        {
+          id: "lab",
+          icon: `<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M14 6h8M15 6v8l-7 13a3 3 0 0 0 2.6 4.5h14.8A3 3 0 0 0 28 27l-7-13V6" fill="#fff6d9" stroke="#0d2c36" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 23h14l2.2 4.2a1.8 1.8 0 0 1-1.6 2.6H10.4a1.8 1.8 0 0 1-1.6-2.6z" fill="#f0641e"/><circle cx="16" cy="26" r="1.4" fill="#fff"/><circle cx="20.5" cy="27.5" r="1.1" fill="#fff"/></svg>`,
+          status: "soon",
+          href: null,
+          title: { zh: "Lab 知識王", en: "Lab Trivia King" },
+          desc: {
+            zh: "預計客製成實驗室專屬題庫（成員冷知識、統計／方法學梗、年度大事件），並支援直接匯入 JSON 題庫。",
+            en: "Planned custom lab trivia pack (inside jokes, methods, lab milestones) with easy JSON import for your own questions."
+          },
+          tags: [
+            { zh: "自家梗", en: "Custom Pack" },
+            { zh: "JSON 匯入", en: "JSON Ready" },
+            { zh: "步驟 3", en: "Phase 3" }
+          ]
+        }
+      ];
+
+      function savePrefs() {
+        try {
+          const prev = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
+          localStorage.setItem(PREF_KEY, JSON.stringify(Object.assign({}, prev, prefs)));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        if (prefs.theme === "dark" || prefs.theme === "light") {
+          document.documentElement.setAttribute("data-theme", prefs.theme);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        document.documentElement.lang = prefs.lang === "en" ? "en" : "zh-Hant-TW";
+      }
+
+      function txt(obj) {
+        if (prefs.lang === "zh") return obj.zh;
+        if (prefs.lang === "en") return obj.en;
+        return `${obj.zh} / ${obj.en}`;
+      }
+
+      function render() {
+        applyTheme();
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-lang") === prefs.lang);
+        });
+        document.getElementById("hub-eyebrow").textContent = txt(COPY.eyebrow);
+        document.getElementById("hub-title").innerHTML = prefs.lang === "bi"
+          ? `${COPY.title.zh}<span class="title-bi">${COPY.title.en}</span>`
+          : (prefs.lang === "en" ? COPY.title.en : COPY.title.zh);
+        document.getElementById("hub-subtitle").textContent = txt(COPY.subtitle);
+        document.getElementById("hub-footer").textContent = txt(COPY.footer);
+
+        document.getElementById("hub-grid").innerHTML = GAMES.map((g) => {
+          const badge = g.status === "live"
+            ? `<span class="hub-badge live">${txt(COPY.liveBadge)}</span>`
+            : `<span class="hub-badge soon">${txt(COPY.soonBadge)}</span>`;
+          const tags = g.tags.map((t) => `<span class="hub-tag">${txt(t)}</span>`).join("");
+          const btn = g.status === "live"
+            ? `<a class="btn-go" href="${g.href}?${new URLSearchParams(prefs)}" style="padding:12px 16px;font-size:1rem">${txt(COPY.playBtn)} →</a>`
+            : `<button class="btn-ghost" type="button" disabled style="width:100%;padding:12px 16px">${txt(COPY.soonBtn)}</button>`;
+          return `
+            <article class="hub-card ${g.status === "soon" ? "planned" : ""}">
+              ${badge}
+              <div class="hub-icon" aria-hidden="true">${g.icon}</div>
+              <h2>${prefs.lang === "bi" ? `${g.title.zh}<div class="bi-en" style="margin-top:2px;color:var(--soft)">${g.title.en}</div>` : (prefs.lang === "en" ? g.title.en : g.title.zh)}</h2>
+              <p>${txt(g.desc)}</p>
+              <div class="hub-meta">${tags}</div>
+              ${btn}
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("hub-theme").addEventListener("click", () => {
+        const isDark = prefs.theme === "dark" ||
+          (!prefs.theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        prefs.theme = isDark ? "light" : "dark";
+        savePrefs();
+        render();
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          prefs.lang = b.getAttribute("data-lang");
+          savePrefs();
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

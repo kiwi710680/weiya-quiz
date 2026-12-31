@@ -1,0 +1,202 @@
+/* World Trivia King — atlas and boarding pass. Loaded only by world-quiz.html. */
+.world-quiz {
+  --ocean: #0a405f;
+  --deep: #062f4b;
+  --sky: #105a73;
+  --ticket: #fff9eb;
+  --ticket-ink: #0d314d;
+  --shadow-card: 0 8px 22px #00183738;
+  background: var(--deep);
+}
+
+:root[data-theme="dark"] .world-quiz {
+  --ocean: #08263c;
+  --deep: #04192d;
+  --sky: #093f50;
+  --ticket: #132f42;
+  --ticket-ink: #fff6df;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .world-quiz {
+    --ocean: #08263c;
+    --deep: #04192d;
+    --sky: #093f50;
+    --ticket: #132f42;
+    --ticket-ink: #fff6df;
+  }
+}
+
+.world-quiz .quiz-shell {
+  background: radial-gradient(ellipse at 28% 46%, var(--sky), var(--ocean) 56%, var(--deep));
+}
+@media (min-width: 761px) {
+  .world-quiz .quiz-shell { grid-template-columns: minmax(0, 1.28fr) minmax(414px, 1fr); }
+  .world-quiz[data-view="lobby"]:has(#btn-quick-start) .quiz-shell {
+    grid-template-columns: minmax(0, 1.66fr) minmax(398px, 1fr);
+  }
+  body.world-quiz[data-projector="true"][data-view="play"] .quiz-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(440px, 1.14fr);
+  }
+  .world-quiz .map-pane { padding: 60px 8px 22px 18px; }
+  .world-quiz .main-pane { padding: 38px clamp(18px, 3.2vw, 66px) 28px 15px; }
+  .world-quiz .main-inner:has(#btn-quick-start) { max-width: 520px; }
+}
+
+.world-quiz .map-pane { background: transparent; }
+.world-quiz .map-wrap {
+  height: auto;
+  aspect-ratio: 1080 / 680;
+  max-height: 100%;
+  max-width: 1360px;
+}
+.world-map {
+  --label-edge: #07364e;
+  --label-color: #fffcf4;
+  max-width: none;
+}
+.continents {
+  fill: #388d95;
+  stroke: #155d71;
+  stroke-width: 1.35px;
+  filter: drop-shadow(0 5px 0 #052e48a6);
+}
+.continents .destination { fill: url(#continent); }
+.continents .ice { fill: #b4e9e9; opacity: .44; }
+body[data-view="lobby"] .continents .destination { cursor: pointer; }
+body[data-view="lobby"] .continents .destination:hover { fill: #9de4ac; }
+.continents .current-country { fill: #ffb951; }
+.world-map .map-label {
+  font-size: 26px;
+  stroke-width: 6px;
+  font-weight: 900;
+}
+.world-map[data-lang="en"] .map-label { font-size: 24px; }
+.world-map[data-lang="zh"] .map-label { font-size: 29px; }
+.world-map .country-en {
+  font-size: 20px;
+  font-weight: 700;
+  stroke-width: 5px;
+}
+.world-map .map-leader {
+  stroke: #e5faf0;
+  stroke-width: 2.2;
+  opacity: .87;
+}
+.world-map .station-dot { stroke: #0b364e; stroke-width: 4px; }
+.world-map .station-group.active .station-dot { fill: #ff7738; stroke: #fff4cd; }
+.world-map .station-group[role="button"]:is(:hover, :focus-visible) .station-dot {
+  stroke: #0b364e;
+  fill: #ffdc59;
+}
+.world-map .station-group.active .map-label { fill: #ffdf73; }
+.world-map .station-group:focus-visible .station-hit { stroke-width: 4px; }
+
+.world-map .flight-arc { stroke-width: 2.5px; opacity: .54; }
+.first-flight {
+  stroke: #ffdc6b;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 12;
+  fill: none;
+}
+.world-map .compass { stroke: #ccfff5; opacity: .78; }
+.world-map:has(.station-group.active) .flight-intro,
+body:not([data-view="lobby"]) .flight-intro { display: none; }
+.world-map .route-trail { stroke: #ffe28f; opacity: .42; stroke-dasharray: 3 10; }
+.world-map .route-trail:last-child { stroke: #ffdf58; stroke-width: 5; opacity: 1; }
+.world-map .route-edge { stroke: #0c4058; stroke-width: 10; }
+.world-map .route-current { stroke: #ffde64; stroke-width: 6; }
+.world-map #moving-v > g { transform: scale(1.32); }
+
+.world-quiz .hero-title {
+  font-size: clamp(2.5rem, 4.3vw, 4.4rem);
+  color: #fff9e9;
+  text-shadow: none;
+  text-wrap: balance;
+}
+.world-quiz .title-bi {
+  color: #ffdd78;
+  letter-spacing: .015em;
+  font-size: .52em;
+  margin-top: .25em;
+}
+.world-quiz .hero-subtitle { line-height: 1.45; margin-top: 16px; }
+.world-quiz .hero-subtitle .bi-en { font-size: .9em; margin-top: 5px; }
+.world-quiz .quick-play {
+  padding: 20px 24px;
+  background: var(--ticket);
+  color: var(--ticket-ink);
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+.quick-play:has(.boarding-pass) {
+  mask: radial-gradient(circle 9px at 0 114px, transparent 97%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 9px at 100% 114px, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+.boarding-pass {
+  display: grid;
+  grid-template-columns: 1fr .96fr 1fr;
+  align-items: center;
+  height: 96px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 2px dashed #73989d80;
+}
+.boarding-pass > div:last-child { text-align: right; }
+.boarding-pass strong {
+  display: block;
+  font: 900 clamp(2rem, 3vw, 3.15rem)/1.1 "Arial Black", system-ui, sans-serif;
+  letter-spacing: .025em;
+}
+.boarding-pass span { font-size: .85rem; font-weight: 800; white-space: nowrap; }
+.boarding-line { width: 100%; color: #da6232; }
+.world-quiz .quick-play .btn-go {
+  background: #ffbd49;
+  color: #132d40;
+  box-shadow: 0 4px 0 #c57921;
+  padding-block: 13px;
+}
+.world-quiz .quick-play .btn-go:active { box-shadow: 0 1px 0 #c57921; }
+.world-quiz .quick-play .simple-note { color: inherit; margin-top: 16px; }
+.world-quiz .map-status-bar { margin-top: 8px; }
+.world-quiz .status-pill { background: transparent; border: 0; font-size: .78rem; opacity: .87; }
+.world-quiz .map-caption { font-size: clamp(.86rem, 1.18vw, 1.1rem); }
+.world-quiz .big-sign-zh { font-size: clamp(1.6rem, 2.7vw, 2.25rem); }
+.world-quiz .big-sign { max-width: 100%; min-height: 158px; }
+.world-quiz .journey-stops { font-size: clamp(1.1rem, 2vw, 1.8rem); }
+.world-quiz .journey-stops > div:last-child { color: inherit; }
+.world-quiz .travel-badge { font-variant-numeric: tabular-nums; letter-spacing: .07em; }
+.world-quiz .plate { max-width: 100%; }
+.world-quiz .plate-left { max-width: 145px; }
+.world-quiz .plate-right { flex-shrink: 0; }
+.world-quiz .stamp-icon svg { overflow: visible; }
+
+@media (max-width: 760px) {
+  .world-quiz .map-controls { background: var(--deep); }
+  .world-quiz .map-pane,
+  body.world-quiz[data-view="play"] .map-pane,
+  body.world-quiz[data-view="play"] .map-pane:is([data-phase="travel"],[data-phase="draw"]) {
+    height: auto;
+    padding: 4px 6px;
+  }
+  .world-quiz .map-wrap { max-height: 42svh; }
+  .world-quiz .map-caption { font-size: .8rem; }
+  .world-quiz .hero-header { margin-bottom: 0; }
+  .world-quiz .hero-title { font-size: clamp(2.15rem, 8.4vw, 3rem); }
+  .world-quiz .hero-subtitle { margin-top: 10px; font-size: .94rem; }
+  .world-quiz .quick-play { margin-top: 16px; padding-inline: 18px; }
+  .world-quiz .boarding-pass span { font-size: .77rem; }
+  .world-quiz .main-inner { max-width: 550px; }
+  .world-quiz .lobby-nav { margin-top: 18px; }
+  .world-map .map-label, .world-map[data-lang="en"] .map-label { font-size: 28px; }
+  .world-map .country-en { font-size: 22px; }
+  .world-map .station-hit { r: 24px; }
+  .world-map .station-group:is([data-region="uk"], [data-region="france"], [data-region="italy"]) .station-hit { r: 14px; }
+  body.world-quiz[data-view="play"] .world-map .active .map-label { font-size: 36px; }
+  body.world-quiz[data-view="play"] .world-map .active .country-en { font-size: 27px; }
+  body.world-quiz[data-view="play"] .world-map[data-lang="en"] .active .map-label { font-size: 31px; }
+  body.world-quiz[data-view="play"] .world-map #moving-v > g { transform: scale(1.9); }
+  .world-quiz .journey-stops > div { font-size: 1.05rem; }
+  .world-quiz .journey-stops .bi-en { font-size: .8rem; }
+  .world-quiz .big-sign { min-height: 126px; }
+}

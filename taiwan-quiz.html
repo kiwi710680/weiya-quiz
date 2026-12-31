@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣知識王 · Taiwan Trivia King | 尾牙雙語版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" />
+  <link rel="stylesheet" href="shared/engine.css" />
+</head>
+<body>
+  <div id="quiz-root"></div>
+
+  <script src="packs/taiwan-questions.js"></script>
+  <script src="packs/taiwan-pack.js"></script>
+  <script src="shared/engine.js"></script>
+  <script>
+    window.QuizEngine.mount(window.QuizPacks.taiwan, document.getElementById("quiz-root"));
+  </script>
+</body>
+</html>

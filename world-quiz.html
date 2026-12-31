@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界知識王 · World Trivia King | 尾牙雙語版</title>
+  <link rel="stylesheet" href="shared/engine.css" />
+  <link rel="stylesheet" href="packs/world.css" />
+</head>
+<body class="world-quiz">
+  <div id="quiz-root"></div>
+
+  <script src="packs/world-land.js"></script>
+  <script src="packs/world-questions.js"></script>
+  <script src="packs/world-pack.js"></script>
+  <script src="shared/engine.js"></script>
+  <script>
+    window.QuizEngine.mount(window.QuizPacks.world, document.getElementById("quiz-root"));
+  </script>
+</body>
+</html>
